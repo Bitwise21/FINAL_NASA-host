@@ -1,0 +1,557 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111;
+  background: #fff;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+.btn-primary {
+  display: inline-block;
+  background: #e8291c;
+  color: #fff;
+  padding: 12px 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+  border-radius: 2px;
+}
+.btn-primary:hover { background: #b81b10; }
+
+.btn-ghost {
+  display: inline-block;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 11px 22px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-left: 10px;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+.eyebrow, .eyebrow-dark, .eyebrow-light {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow { color: #ddd; }
+.eyebrow-dark { color: #e8291c; }
+.eyebrow-light { color: #ccc; }
+
+.dot, .dot-red {
+  width: 8px;
+  height: 8px;
+  background: #e8291c;
+  border-radius: 50%;
+}
+
+.ticker {
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  padding: 8px 20px;
+  overflow: hidden;
+}
+.ticker-label {
+  background: #e8291c;
+  padding: 3px 10px;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-right: 16px;
+}
+.ticker-text {
+  white-space: nowrap;
+  color: #ccc;
+}
+
+.header {
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 14px 30px;
+  gap: 20px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.explore { position: relative; }
+.explore-title {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 6px 0;
+  display: inline-block;
+}
+.explore:hover .explore-list { display: block; }
+
+.explore-list {
+  display: none;
+  position: absolute;
+  background: #111;
+  top: 100%;
+  left: 0;
+  margin-top: 10px;
+  padding: 14px 20px;
+  border-top: 2px solid #e8291c;
+  z-index: 10;
+  min-width: 220px;
+}
+.explore-list li { padding: 6px 0; border-bottom: 1px solid #222; }
+.explore-list a:hover { color: #e8291c; }
+
+.search {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 20px;
+  width: 200px;
+  font-size: 13px;
+}
+
+.logo { margin: 0 auto; }
+.logo img { height: 50px; }
+
+.nav ul { display: flex; gap: 26px; }
+.nav a {
+  font-weight: bold;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.nav a:hover { color: #e8291c; }
+
+.live {
+  background: #e8291c;
+  color: #fff;
+  padding: 2px 6px;
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+.banner {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)),
+              url('https://images-assets.nasa.gov/image/iss074e0669779/iss074e0669779~large.jpg') center/cover;
+  color: #fff;
+  padding: 80px 40px 40px;
+  min-height: 600px;
+}
+.banner-text { max-width: 640px; }
+.banner h1 {
+  font-size: 80px;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.banner h1 em {
+  color: #e8291c;
+  font-style: normal;
+}
+.banner-sub {
+  font-size: 17px;
+  margin-bottom: 25px;
+  max-width: 550px;
+}
+
+.banner-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 24px;
+}
+.banner-link-item { display: block; }
+.hl-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.hl-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+.banner-link-item:hover .hl-title { color: #e8291c; }
+
+.stats-bar {
+  background: #e8291c;
+  color: #fff;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 25px 30px;
+  text-align: center;
+}
+.stat { border-right: 1px solid rgba(255,255,255,0.3); padding: 0 10px; }
+.stat:last-child { border-right: none; }
+.stat-num {
+  display: block;
+  font-size: 36px;
+  font-weight: bold;
+}
+.stat-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.news, .missions, .galleries, .topics {
+  padding: 60px 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.news-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #000;
+  padding-bottom: 12px;
+  margin-bottom: 30px;
+}
+.news-top h2 { font-size: 32px; }
+.see-all {
+  color: #105bd8;
+  font-weight: bold;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card { background: #fff; border-bottom: 3px solid #000; }
+.card:hover { border-bottom-color: #e8291c; }
+.card-img {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #000;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+.card-body { padding: 16px 4px; }
+.read {
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.card-body h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.card:hover h3 { color: #105bd8; }
+.date { font-size: 12px; color: #888; }
+
+.video {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: center;
+  padding: 60px 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.video-text h2 {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+.video-text p { margin-bottom: 20px; }
+.video-thumb {
+  position: relative;
+  display: block;
+}
+.video-thumb img { width: 100%; }
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(232,41,28,0.9);
+  color: #fff;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.mission-card { background: #f5f5f5; }
+.mission-card img { width: 100%; height: 180px; object-fit: cover; }
+.mission-info { padding: 14px; }
+.mission-status {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 3px 8px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.mission-status.active { background: #2a7d2e; }
+.mission-status.upcoming { background: #c47a00; }
+.mission-card h3 { font-size: 16px; }
+
+.iotd {
+  background: #000;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  padding: 60px 30px;
+  align-items: center;
+}
+.iotd-text h2 {
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+.iotd-text h3 {
+  color: #e8291c;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+.iotd-text p { margin-bottom: 20px; color: #ccc; }
+.iotd-img img { width: 100%; }
+
+.galleries h2, .topics h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.gallery-card h3 {
+  font-size: 17px;
+  margin-top: 12px;
+}
+.gallery-count {
+  font-size: 12px;
+  color: #888;
+}
+
+.newsletter {
+  background: #0b3d91;
+  color: #fff;
+  text-align: center;
+  padding: 70px 30px;
+}
+.newsletter h2 {
+  font-size: 36px;
+  margin: 8px 0 14px;
+}
+.newsletter p { margin-bottom: 24px; }
+.newsletter .eyebrow-light { justify-content: center; }
+.newsletter form {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.newsletter input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.newsletter button {
+  background: #e8291c;
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  font-weight: bold;
+  border-radius: 20px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.newsletter button:hover { background: #b81b10; }
+
+.freedom {
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+              url('https://images-assets.nasa.gov/image/KSC-20260428-PH-GEB02_0010/KSC-20260428-PH-GEB02_0010~large.jpg') center/cover;
+  color: #fff;
+  padding: 90px 40px;
+}
+.freedom-text { max-width: 700px; }
+.freedom h2 {
+  font-size: 44px;
+  margin-bottom: 16px;
+}
+.freedom .lead {
+  font-size: 18px;
+  font-style: italic;
+  margin-bottom: 14px;
+}
+.freedom p { margin-bottom: 20px; }
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.topic-card {
+  position: relative;
+  display: block;
+  height: 180px;
+  overflow: hidden;
+}
+.topic-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.topic-card h3 {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  color: #fff;
+  font-size: 17px;
+  text-shadow: 1px 1px 4px #000;
+}
+.topic-card:hover img { opacity: 0.85; }
+
+.footer {
+  background: #000;
+  color: #ccc;
+  padding: 40px 30px 20px;
+}
+.footer-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #222;
+  margin-bottom: 25px;
+}
+.footer-logo { height: 60px; }
+.footer-top p { color: #fff; font-weight: bold; }
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: 30px;
+}
+.footer-cols h4 {
+  color: #fff;
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.footer-cols li { margin-bottom: 8px; font-size: 14px; }
+.footer-cols a:hover { color: #fff; }
+
+.footer-bottom {
+  border-top: 1px solid #222;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #888;
+}
+.footer-social {
+  border-top: 1px solid #222;
+  padding-top: 25px;
+  margin-bottom: 25px;
+}
+.footer-social h4 {
+  color: #fff;
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+.social-links a {
+  color: #ccc;
+  font-size: 22px;
+  transition: color 0.2s;
+}
+.social-links a:hover {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .header { flex-wrap: wrap; padding: 14px 20px; }
+  .logo { order: -1; margin: 0 0 10px; }
+  .nav { width: 100%; justify-content: center; }
+  .nav ul { justify-content: center; }
+
+  .banner h1 { font-size: 52px; }
+  .banner-links { grid-template-columns: 1fr; }
+
+  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 20px 0; }
+  .stat:nth-child(2) { border-right: none; }
+
+  .news-grid, .missions-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .topics-grid { grid-template-columns: repeat(2, 1fr); }
+  .video, .iotd { grid-template-columns: 1fr; }
+
+  .footer-cols { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .ticker { display: none; }
+  .header-left { width: 100%; justify-content: space-between; }
+  .search { width: 130px; }
+
+  .banner { padding: 50px 20px 30px; min-height: auto; }
+  .banner h1 { font-size: 36px; }
+  .banner-sub { font-size: 15px; }
+  .banner-actions { display: flex; flex-direction: column; gap: 10px; }
+  .btn-ghost { margin-left: 0; }
+
+  .stats-bar { grid-template-columns: 1fr; }
+  .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 14px; }
+  .stat:last-child { border-bottom: none; }
+
+  .news-grid, .missions-grid, .gallery-grid, .topics-grid, .footer-cols { grid-template-columns: 1fr; }
+  .news-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  .footer-bottom { flex-direction: column; gap: 6px; }
+}
